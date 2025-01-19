@@ -48,13 +48,13 @@ async fn shift_register_write(data: &mut Output<'_>, clock: &mut Output<'_>, lat
 async fn main(_spawner: embassy_executor::Spawner) {
     let p = embassy_rp::init(Default::default()); // peripherals
 
-    let mut data = Output::new(p.PIN_0, Level::High); // Initial high to check output voltage
+    let mut data = Output::new(p.PIN_16, Level::High); // Initial high to check output voltage
     // data.set_drive_strength(Drive::_2mA); //  730 mV
     // data.set_drive_strength(Drive::_4mA); // 1080 mV
     // data.set_drive_strength(Drive::_8mA); // 1660 mV
     data.set_drive_strength(Drive::_12mA); // 1870 mV
-    let mut clock = Output::new(p.PIN_1, Level::Low);
-    let mut latch = Output::new(p.PIN_2, Level::High); // Latch is active low
+    let mut clock = Output::new(p.PIN_17, Level::Low);
+    let mut latch = Output::new(p.PIN_18, Level::High); // Latch is active low
 
     // reset all to 0
     shift_register_write_all(&mut data, &mut clock, &mut latch, false).await;
