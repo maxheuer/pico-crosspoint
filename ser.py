@@ -29,9 +29,12 @@ if __name__ == "__main__":
     # data = [0] + [2] + [0] * 14
     # 9, 11, 14, 8, 5, 1
     data = [1 << i for i in range(0,16)]
+    data = [0] * 16
 
     # Open serial port (update with correct port for your system)
-    with serial.Serial('/dev/ttyACM0', baudrate=115200, timeout=None, parity=serial.PARITY_NONE, stopbits=serial.STOPBITS_ONE, bytesize=serial.EIGHTBITS) as ser:  # Update port for Linux or COM1 for Windows
+    # /dev/ttyACM0
+    comport = "/dev/tty.usbmodem1201"
+    with serial.Serial(comport, baudrate=115200, timeout=None, parity=serial.PARITY_NONE, stopbits=serial.STOPBITS_ONE, bytesize=serial.EIGHTBITS) as ser:  # Update port for Linux or COM1 for Windows
         # write_data(ser, [0] * 16)
         while True:
             # Write the inverted and shifted data to the serial port
@@ -46,6 +49,7 @@ if __name__ == "__main__":
             # data = rotate_first_entry(data)
             
             # Wait for 2 seconds before the next shift
+            data = [0] * 16
             time.sleep(.006)
             val = input("what?").split(" ")
             x = int(val[0])
