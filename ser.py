@@ -25,7 +25,7 @@ if __name__ == "__main__":
     data = [0] * 16
 
     # Open serial port (update with correct port for your system)
-    # /dev/ttyACM0
+    # comport = '/dev/ttyACM0'
     comport = "/dev/tty.usbmodem1201"
     with serial.Serial(comport, baudrate=115200, timeout=None, parity=serial.PARITY_NONE, stopbits=serial.STOPBITS_ONE, bytesize=serial.EIGHTBITS) as ser:  # Update port for Linux or COM1 for Windows
         # write_data(ser, [0] * 16)
@@ -43,9 +43,13 @@ if __name__ == "__main__":
             if i == '': 
                 continue
             else:
-                val = i.split(" ")
-                x = int(val[0]) - 1
-                y = int(val[1]) - 1
-                data[y] |= (1 << x)
+                l = eval(i)
+                for v in l:
+                    data[v[0]] |= (1 << data[v[1]])
+                # val = i.split(" ")
+                # x = int(val[0]) - 1
+                # y = int(val[1]) - 1
+                # data[y] |= (1 << x)
+
 
 
