@@ -19,16 +19,9 @@ def read_data(serial_port):
             # Handle decoding errors gracefully
             print(data.decode('utf-8', errors='replace'), end='')
 
-def rotate_first_entry(arr):
-    """Shift the first entry in the array left by one bit."""
-    arr[0] = (arr[0] << 1) & 0xFFFF  # Keep it within 16 bits
-    return arr
-
 if __name__ == "__main__":
-    # Initialize 16-element array of 16-bit unsigned integers (first entry is 1, rest are zeroes)
-    # data = [0] + [2] + [0] * 14
     # 9, 11, 14, 8, 5, 1
-    data = [1 << i for i in range(0,16)]
+    # data = [1 << i for i in range(0,16)]
     data = [0] * 16
 
     # Open serial port (update with correct port for your system)
@@ -45,14 +38,14 @@ if __name__ == "__main__":
             # Print any incoming data from the serial port as UTF-8
             read_data(ser)
             
-            # Shift the first entry left every 2 seconds
-            # data = rotate_first_entry(data)
-            
-            # Wait for 2 seconds before the next shift
             data = [0] * 16
-            time.sleep(.006)
-            val = input("what?").split(" ")
-            x = int(val[0])
-            y = int(val[1])
-            data[y] |= (1 << x)
+            i = input("what?")
+            if i == '': 
+                continue
+            else:
+                val = i.split(" ")
+                x = int(val[0]) - 1
+                y = int(val[1]) - 1
+                data[y] |= (1 << x)
+
 
