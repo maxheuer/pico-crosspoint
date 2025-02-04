@@ -45,7 +45,7 @@ if __name__ == "__main__":
             else:
                 l = eval(i)
                 for v in l:
-                    data[v[0]] |= (1 << data[v[1]])
+                    data[v[0] - 1] |= (1 << data[v[1] - 1])
                 # val = i.split(" ")
                 # x = int(val[0]) - 1
                 # y = int(val[1]) - 1
